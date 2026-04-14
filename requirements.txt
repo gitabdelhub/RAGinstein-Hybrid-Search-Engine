@@ -1,0 +1,6 @@
+google-generativeai
+chromadb
+numpy
+nltk
+pypdf
+python-dotenv

@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# ChromaDB local storage
+chroma_db/
+
+# Raw data (large binary files)
+data/raw/
