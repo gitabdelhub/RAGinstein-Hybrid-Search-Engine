@@ -1,0 +1,468 @@
+{
+  "papers": [
+    {
+      "id": "raft-2014",
+      "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+      "authors": ["Ongaro, D.", "Ousterhout, J."],
+      "year": 2014,
+      "source": "USENIX ATC 2014 / arXiv:1405.7149",
+      "abstract": "Raft is a consensus algorithm designed as an alternative to Paxos. It was designed to be more understandable than Paxos but equivalent in fault-tolerance and performance. Raft separates key elements of consensus: leader election, log replication, and safety. A cluster of servers elect a single leader using randomized election timeouts. The leader accepts log entries from clients, replicates them to followers, and decides when it is safe to apply entries to the state machine. Raft guarantees that a majority of servers must acknowledge an entry before it is committed. The algorithm handles leader crashes, network partitions, and membership changes through well-defined sub-protocols."
+    },
+    {
+      "id": "paxos-simple-2001",
+      "title": "Paxos Made Simple",
+      "authors": ["Lamport, L."],
+      "year": 2001,
+      "source": "ACM SIGACT News 32(4)",
+      "abstract": "The Paxos algorithm, when presented in plain English, is very simple. The Synod protocol of The Part-Time Parliament paper achieves consensus with a two-phase protocol. Phase 1 involves a proposer sending a Prepare message and receiving Promise responses from a majority of acceptors. Phase 2 involves sending an Accept message and receiving Accepted responses. Multi-Paxos extends this by electing a distinguished proposer (leader) to avoid repeated Phase 1 rounds. The algorithm tolerates failures of any minority of processes and guarantees safety: once a value is chosen, no conflicting value can be chosen. Liveness requires that eventually some leader is elected and messages are delivered."
+    },
+    {
+      "id": "lamport-clocks-1978",
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "authors": ["Lamport, L."],
+      "year": 1978,
+      "source": "Communications of the ACM 21(7)",
+      "abstract": "The concept of one event happening before another in a distributed system is examined and a partial ordering is defined on events in the system. A distributed algorithm is given for synchronizing a system of logical clocks that can be used to totally order events. The use of the total ordering is illustrated with a method for solving synchronization problems. The algorithm is then specialized for synchronizing physical clocks to stay within a specified time of each other, even if the clocks are physically separated."
+    },
+    {
+      "id": "vector-clocks-1988",
+      "title": "Virtual Time and Global States of Distributed Systems",
+      "authors": ["Mattern, F."],
+      "year": 1988,
+      "source": "Workshop on Parallel and Distributed Algorithms",
+      "abstract": "Vector timestamps extend scalar logical clocks by maintaining a vector of logical clock values, one per process. Vector clocks allow detection of causality: event A causally precedes event B if and only if the vector timestamp of A is componentwise less than or equal to the vector timestamp of B, with at least one strict inequality. This property makes vector clocks a fundamental tool for detecting distributed snapshots, causal broadcast, and conflict detection in distributed databases. Every process increments its own component on each local event and piggybacks the full vector on messages. Upon receiving a message, the receiver takes the componentwise maximum of its own vector and the received vector, then increments its own component."
+    },
+    {
+      "id": "byzantine-generals-1982",
+      "title": "The Byzantine Generals Problem",
+      "authors": ["Lamport, L.", "Shostak, R.", "Pease, M."],
+      "year": 1982,
+      "source": "ACM Transactions on Programming Languages and Systems 4(3)",
+      "abstract": "Reliable computer systems must handle malfunctioning components that give conflicting information to different parts of the system. This situation is expressed abstractly as the Byzantine Generals Problem, in which a group of generals must agree on a battle plan but some may be traitors. It is shown that when using oral messages, any solution to the problem must use 3m+1 generals for m traitors, and that with unforgeable written messages, 2m+1 generals suffice. A practical algorithm for the oral messages case is presented with exponential message complexity and a polynomial-time solution for the written messages case."
+    },
+    {
+      "id": "pbft-1999",
+      "title": "Practical Byzantine Fault Tolerance",
+      "authors": ["Castro, M.", "Liskov, B."],
+      "year": 1999,
+      "source": "USENIX OSDI 1999",
+      "abstract": "This paper describes a new replication algorithm that is able to tolerate Byzantine faults. The algorithm is able to tolerate f Byzantine faults with 3f+1 replicas. It works in asynchronous environments such as the Internet and incorporates several important optimizations that enable it to perform efficiently. It improves on the performance of earlier algorithms by more than an order of magnitude. We implemented a Byzantine-fault-tolerant NFS service using our algorithm and measured its performance. The results show that our algorithm adds only 3% overhead compared to a standard unreplicated NFS."
+    },
+    {
+      "id": "mapreduce-2004",
+      "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "authors": ["Dean, J.", "Ghemawat, S."],
+      "year": 2004,
+      "source": "USENIX OSDI 2004",
+      "abstract": "MapReduce is a programming model and an associated implementation for processing and generating large data sets. Users specify a map function that processes a key/value pair to generate a set of intermediate key/value pairs, and a reduce function that merges all intermediate values associated with the same intermediate key. Programs written in this functional style are automatically parallelized and executed on a large cluster of commodity machines. The run-time system handles the details of partitioning the input data, scheduling the program execution across a set of machines, handling machine failures, and managing the required inter-machine communication. MapReduce has been applied to many real-world problems at Google, including generating data for web search indexing, clustering, and machine learning."
+    },
+    {
+      "id": "gfs-2003",
+      "title": "The Google File System",
+      "authors": ["Ghemawat, S.", "Gobioff, H.", "Leung, S."],
+      "year": 2003,
+      "source": "ACM SOSP 2003",
+      "abstract": "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications. It provides fault tolerance while running on inexpensive commodity hardware, and delivers high aggregate performance to a large number of clients. GFS uses a single master server to maintain all file system metadata while data is stored across many chunkservers. Chunks are replicated on multiple chunkservers for reliability. The master maintains in-memory state and logs mutations to a persistent operation log. GFS is optimized for large streaming reads and record appends, which are the dominant workloads in Google's production environment."
+    },
+    {
+      "id": "bigtable-2006",
+      "title": "Bigtable: A Distributed Storage System for Structured Data",
+      "authors": ["Chang, F.", "Dean, J.", "Ghemawat, S.", "Hsieh, W.", "Wallach, D.", "Burrows, M.", "Chandra, T.", "Fikes, A.", "Gruber, R."],
+      "year": 2006,
+      "source": "USENIX OSDI 2006",
+      "abstract": "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers. Many projects at Google store data in Bigtable, including web indexing, Google Earth, and Google Finance. These applications place very different demands on Bigtable, both in terms of data size and latency requirements. Despite these varied demands, Bigtable has successfully provided a flexible, high-performance solution for all of these Google products. Bigtable is a sparse, distributed, persistent multidimensional sorted map. The map is indexed by a row key, column key, and a timestamp. Each value in the map is an uninterpreted array of bytes."
+    },
+    {
+      "id": "dynamo-2007",
+      "title": "Dynamo: Amazon's Highly Available Key-Value Store",
+      "authors": ["DeCandia, G.", "Hastorun, D.", "Jampani, M.", "Kakulapati, G.", "Lakshman, A.", "Pilchin, A.", "Sivasubramanian, S.", "Vosshall, P.", "Vogels, W."],
+      "year": 2007,
+      "source": "ACM SOSP 2007",
+      "abstract": "Reliability at massive scale is one of the biggest challenges we face at Amazon.com. Dynamo is a highly available key-value storage system that some of Amazon's core services use to provide an always-on experience. To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios. It makes extensive use of object versioning and application-assisted conflict resolution in a manner that provides a novel interface for developers to use. Dynamo uses consistent hashing for partitioning, vector clocks for versioning, a gossip protocol for failure detection, and a Merkle tree anti-entropy mechanism for data synchronization."
+    },
+    {
+      "id": "chubby-2006",
+      "title": "The Chubby Lock Service for Loosely-Coupled Distributed Systems",
+      "authors": ["Burrows, M."],
+      "year": 2006,
+      "source": "USENIX OSDI 2006",
+      "abstract": "We describe our experiences with the Chubby lock service, which is intended to provide coarse-grained locking as well as reliable (though low-volume) storage for a loosely-coupled distributed system. Chubby provides an interface much like a distributed file system with advisory locks. It is intended for use by systems that need to elect a primary from a set of otherwise-identical servers, and to enable coarse-grained synchronization. Many Google services use Chubby: GFS uses it to appoint a GFS master, Bigtable uses it to elect a master and to enable tablets to discover the master. Chubby is built on a consensus algorithm and uses Paxos to maintain consistency across five replicas."
+    },
+    {
+      "id": "zookeeper-2010",
+      "title": "ZooKeeper: Wait-free Coordination for Internet-scale Systems",
+      "authors": ["Hunt, P.", "Konar, M.", "Junqueira, F.", "Reed, B."],
+      "year": 2010,
+      "source": "USENIX ATC 2010",
+      "abstract": "In this paper, we describe ZooKeeper, a service for coordinating processes of distributed applications. Since ZooKeeper is part of critical infrastructure, ZooKeeper aims to provide a simple and high performance kernel for building more complex coordination primitives at the client. It incorporates elements from group messaging, shared registers, and distributed lock services in a replicated, centralized service. The interface exposed by ZooKeeper has the wait-free aspects of shared registers with an event-driven mechanism similar to cache invalidations of distributed file systems to provide a simple, yet powerful coordination service. The ZooKeeper interface enables a high-performance service implementation using hierarchical data nodes called znodes."
+    },
+    {
+      "id": "spanner-2012",
+      "title": "Spanner: Google's Globally Distributed Database",
+      "authors": ["Corbett, J.", "Dean, J.", "Epstein, M.", "Fikes, A.", "Frost, C.", "Furman, J.", "Ghemawat, S.", "Gubarev, A.", "Heiser, C.", "Hochschild, P."],
+      "year": 2012,
+      "source": "USENIX OSDI 2012",
+      "abstract": "Spanner is Google's scalable, multi-version, globally distributed, and synchronously-replicated database. It is the first system to distribute data at global scale and support externally-consistent distributed transactions. This paper describes how Spanner is structured, its feature set, the rationale underlying various design decisions, and a novel time API that exposes clock uncertainty. TrueTime enables Spanner to commit read-write transactions in the presence of external consistency. If the uncertainty interval is small, the performance overhead is small. Spanner provides general-purpose transactions and SQL-based query language over semi-relational tables."
+    },
+    {
+      "id": "cap-theorem-2002",
+      "title": "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services",
+      "authors": ["Gilbert, S.", "Lynch, N."],
+      "year": 2002,
+      "source": "ACM SIGACT News 33(2)",
+      "abstract": "When designing distributed web services, there are three properties that are commonly desired: consistency, availability, and partition tolerance. It is impossible to achieve all three. In the 'CAP Theorem' we prove that any networked shared-data system can have at most two of these three desirable properties. This result has important implications for the design of highly available distributed systems. The proof shows that in an asynchronous network where messages may be lost or reordered, no algorithm can guarantee consistency and availability simultaneously in the presence of a network partition. This forces system designers to make explicit tradeoffs when building distributed systems."
+    },
+    {
+      "id": "consistent-hashing-1997",
+      "title": "Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web",
+      "authors": ["Karger, D.", "Lehman, E.", "Leighton, T.", "Panigrahy, R.", "Levine, M.", "Lewin, D."],
+      "year": 1997,
+      "source": "ACM STOC 1997",
+      "abstract": "We consider the problem of finding a consistent hashing function for a distributed caching system. Standard hashing functions have the property that most keys must be remapped when the table size changes. We define consistent hashing as a special kind of hashing such that when a hash table is resized, only n/m keys need to be remapped on average where n is the number of keys and m is the number of slots. We present a consistent hashing scheme with O(log n) lookup time using random trees. This technique has applications in distributed caching where servers join and leave, making consistent hashing essential for load balancing without global reorganization."
+    },
+    {
+      "id": "chord-2001",
+      "title": "Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications",
+      "authors": ["Stoica, I.", "Morris, R.", "Karger, D.", "Kaashoek, F.", "Balakrishnan, H."],
+      "year": 2001,
+      "source": "ACM SIGCOMM 2001",
+      "abstract": "A fundamental problem that confronts peer-to-peer applications is to efficiently locate the node that stores a particular data item. This paper presents Chord, a distributed lookup protocol that addresses this problem. Chord provides support for just one operation: given a key, it maps the key onto a node. Data location can be easily implemented on top of Chord by associating a key with each data item and storing the key/data item pair at the node to which the key maps. Chord adapts efficiently as nodes join and leave the system and can answer queries even if the system is continuously changing. Results from theoretical analysis and simulations show that Chord is scalable and that for an N node network each node maintains information about O(log N) other nodes."
+    },
+    {
+      "id": "cassandra-2010",
+      "title": "Cassandra: A Decentralized Structured Storage System",
+      "authors": ["Lakshman, A.", "Malik, P."],
+      "year": 2010,
+      "source": "ACM SIGOPS Operating Systems Review 44(2)",
+      "abstract": "Cassandra is a distributed storage system for managing very large amounts of structured data spread out across many commodity servers, while providing highly available service with no single point of failure. Cassandra is deployed at Facebook and powers services like Inbox Search. It combines the distributed hash table approach of Dynamo with the data model of Bigtable. Cassandra uses consistent hashing for data distribution, gossip protocol for failure detection, and a partitioner to place data. Its data model is a multidimensional hash, allowing column families similar to Bigtable. Cassandra supports eventual consistency with tunable consistency levels per-operation."
+    },
+    {
+      "id": "kafka-2011",
+      "title": "Kafka: A Distributed Messaging System for Log Processing",
+      "authors": ["Kreps, J.", "Narkhede, N.", "Rao, J."],
+      "year": 2011,
+      "source": "NetDB Workshop at VLDB 2011",
+      "abstract": "Log processing has become a critical component of the data pipeline for consumer internet companies. We introduce Kafka, a distributed messaging system that we developed for collecting and delivering high volumes of log data with low latency. Our system incorporates ideas from existing log aggregators and messaging systems, and is suitable for both offline and online message consumption. We made quite a few unconventional yet practical design choices to make our system efficient and simple. Kafka achieves high throughput by batching messages and writing them sequentially to disk. The system scales horizontally using partitioning and replication. Consumers maintain their own offset, enabling replay and flexible consumption patterns."
+    },
+    {
+      "id": "spark-2012",
+      "title": "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing",
+      "authors": ["Zaharia, M.", "Chowdhury, M.", "Das, T.", "Dave, A.", "Ma, J.", "McCauly, M.", "Franklin, M.", "Shenker, S.", "Stoica, I."],
+      "year": 2012,
+      "source": "USENIX NSDI 2012",
+      "abstract": "We present Resilient Distributed Datasets (RDDs), a distributed memory abstraction that lets programmers perform in-memory computations on large clusters in a fault-tolerant manner. RDDs are motivated by two types of applications that current computing frameworks handle inefficiently: iterative algorithms and interactive data mining tools. RDDs are read-only, partitioned collections of records. RDDs can only be created through deterministic operations on either data in stable storage or other RDDs. Each RDD remembers the lineage of operations used to build it, which allows the system to recompute lost partitions without a checkpoint. Apache Spark implements RDDs and outperforms Hadoop MapReduce by an order of magnitude for iterative machine learning algorithms."
+    },
+    {
+      "id": "flink-2015",
+      "title": "Apache Flink: Stream and Batch Processing in a Single Engine",
+      "authors": ["Carbone, P.", "Katsifodimos, A.", "Ewen, S.", "Markl, V.", "Haridi, S.", "Tzoumas, K."],
+      "year": 2015,
+      "source": "IEEE Data Engineering Bulletin 38(4)",
+      "abstract": "Apache Flink is an open-source system for processing streaming and batch data. Flink is built on the philosophy that many classes of data processing applications, including real-time analytics, continuous data pipelines, historic data processing, and iterative algorithms can be expressed and executed as pipelined fault-tolerant dataflows. In this paper, we present Flink's architecture and expand on how streaming, batch, iterative, and interactive analytics are unified by the system. We also discuss Flink's approach to fault tolerance, which is based on asynchronous distributed snapshots. The snapshot algorithm ensures exactly-once semantics for stateful stream processing without stopping the computation."
+    },
+    {
+      "id": "borg-2015",
+      "title": "Large-scale Cluster Management at Google with Borg",
+      "authors": ["Verma, A.", "Pedrosa, L.", "Korupolu, M.", "Oppenheimer, D.", "Tune, E.", "Wilkes, J."],
+      "year": 2015,
+      "source": "EuroSys 2015",
+      "abstract": "Google's Borg system is a cluster manager that runs hundreds of thousands of jobs, from many thousands of different applications, across a number of clusters each with up to tens of thousands of machines. It achieves high utilization by combining admission control, efficient task-packing, over-commitment, and machine sharing with process-level performance isolation. It supports high-availability applications with runtime features that minimize fault-recovery time, and scheduling policies that reduce the probability of correlated failures. Borg simplifies life for its users by offering a declarative job specification language, name service integration, real-time job monitoring, and tools to analyze and simulate system behavior."
+    },
+    {
+      "id": "swim-2002",
+      "title": "SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol",
+      "authors": ["Das, A.", "Gupta, I.", "Motivala, A."],
+      "year": 2002,
+      "source": "IEEE DSN 2002",
+      "abstract": "SWIM is a generic peer-to-peer membership protocol for distributed systems. It addresses the problem of detecting process failures and maintaining a consistent process group membership list. SWIM uses a randomized failure detector that achieves a detection time that is O(log N) message delays in a N-process group, and an expected message load per process that is constant, irrespective of the group size. Membership updates are disseminated via an epidemic-style infection protocol piggybacked on the failure detector messages, ensuring that all members eventually receive updates within O(log N) protocol periods. SWIM avoids the scalability problems of heartbeat-based approaches."
+    },
+    {
+      "id": "gossip-2007",
+      "title": "Gossip-based Computation of Aggregate Information",
+      "authors": ["Jelasity, M.", "Montresor, A.", "Babaoglu, O."],
+      "year": 2005,
+      "source": "IEEE ICDCS 2005",
+      "abstract": "We examine the problem of computing aggregate functions such as averages, sums, and maxima over large peer-to-peer systems. We propose a family of gossip-based protocols for this purpose. In each communication round, every node exchanges information with a randomly selected partner and updates its local estimate of the aggregate. We provide a formal analysis showing that these protocols converge exponentially fast to the correct answer. The protocols are robust against node failures and network partitions. They require only local communication and no global coordination. We demonstrate through simulations that our protocols achieve high accuracy with a small number of rounds even in large-scale systems with thousands of nodes."
+    },
+    {
+      "id": "two-phase-commit-1978",
+      "title": "Notes on Distributed Databases",
+      "authors": ["Gray, J."],
+      "year": 1978,
+      "source": "IBM Research Report RJ2188",
+      "abstract": "This paper introduces the two-phase commit protocol (2PC) for atomic commitment in distributed database transactions. In the first phase (voting phase), a coordinator sends a prepare message to all participants. Each participant votes yes or no. In the second phase (commit phase), if all participants voted yes, the coordinator sends a commit message; otherwise it sends an abort message. The protocol guarantees atomicity: either all participants commit or all abort. However, 2PC blocks if the coordinator fails after participants have voted yes but before sending the commit decision. The paper also discusses the three-phase commit protocol that avoids this blocking in some failure scenarios."
+    },
+    {
+      "id": "2pc-3pc-1981",
+      "title": "Nonblocking Commit Protocols",
+      "authors": ["Skeen, D."],
+      "year": 1981,
+      "source": "ACM SIGMOD 1981",
+      "abstract": "Atomic commitment is the problem of getting all participants in a distributed transaction to agree on whether to commit or abort the transaction. The two-phase commit protocol (2PC) can block indefinitely if the coordinator fails. This paper introduces three-phase commit (3PC) as a non-blocking protocol that does not block when a single site failure occurs. 3PC adds an extra phase: after collecting all votes, the coordinator first sends a pre-commit message before the final commit. This allows participants to infer the outcome even when the coordinator is unreachable, as long as they can communicate with each other. The protocol has higher message complexity than 2PC but provides stronger liveness guarantees."
+    },
+    {
+      "id": "crdt-2011",
+      "title": "Conflict-Free Replicated Data Types",
+      "authors": ["Shapiro, M.", "Preguica, N.", "Baquero, C.", "Zawirski, M."],
+      "year": 2011,
+      "source": "SSS 2011 / INRIA Research Report RR-7687",
+      "abstract": "Replication is widely used to increase the availability and performance of distributed systems. However, when multiple replicas are updated concurrently, conflicts arise and must be resolved. Conflict-free Replicated Data Types (CRDTs) are data types where all concurrent updates are automatically merged, without coordination. CRDTs come in two flavors: state-based (CvRDTs) merge state and operation-based (CmRDTs) that broadcast operations. Examples include G-Counter, PN-Counter, LWW-Register, MV-Register, G-Set, 2P-Set, OR-Set, and Sequence CRDTs. CRDTs ensure strong eventual consistency: any two replicas that received the same updates will be in the same state. They are used in Riak, Redis, and SoundCloud's Roshi."
+    },
+    {
+      "id": "pregel-2010",
+      "title": "Pregel: A System for Large-Scale Graph Processing",
+      "authors": ["Malewicz, G.", "Austern, M.", "Bik, A.", "Dehnert, J.", "Horn, I.", "Leiser, N.", "Czajkowski, G."],
+      "year": 2010,
+      "source": "ACM SIGMOD 2010",
+      "abstract": "Many practical computing problems concern large graphs. Standard examples include the Web graph and social networks. The scale of these graphs and the need for distributed processing motivates a computational model suitable for this task. In Pregel, a computation consists of a sequence of iterations called supersteps. During a superstep, the framework invokes a user-defined function for each vertex. The function specifies behavior at a single vertex and can read messages sent to that vertex in the previous superstep, send messages to other vertices, and mutate the state of the vertex and its outgoing edges. Pregel is inspired by Valiant's Bulk Synchronous Parallel model and achieves fault tolerance through checkpointing."
+    },
+    {
+      "id": "dremel-2010",
+      "title": "Dremel: Interactive Analysis of Web-Scale Datasets",
+      "authors": ["Melnik, S.", "Gubarev, A.", "Long, J.", "Romer, G.", "Shivakumar, S.", "Tolton, M.", "Vassilakis, T."],
+      "year": 2010,
+      "source": "VLDB 2010",
+      "abstract": "Dremel is a scalable, interactive ad-hoc query system for analysis of read-only nested data. By combining multi-level execution trees and columnar data layout, it is capable of running aggregation queries over trillion-row tables in seconds. The system scales to thousands of CPUs and petabytes of data, and has thousands of users at Google. In this paper, we describe the architecture and implementation of Dremel, and explain how it complements MapReduce-based computing. We present a novel columnar storage representation for nested records and discuss experiments on few-trillion record datasets."
+    },
+    {
+      "id": "percolator-2010",
+      "title": "Large-scale Incremental Processing Using Distributed Transactions and Notifications",
+      "authors": ["Peng, D.", "Dabek, F."],
+      "year": 2010,
+      "source": "USENIX OSDI 2010",
+      "abstract": "We built Percolator, a system for incrementally processing updates to a large data set. Percolator uses a distributed storage system that provides a multi-row, multi-tablet, client-managed distributed transaction protocol based on snapshot isolation. Percolator provides cross-row, cross-table transactions with ACID properties without a global transaction manager. It uses a lock table stored in Bigtable and a timestamp oracle to assign globally unique timestamps. Percolator is used at Google to maintain the search index, processing billions of documents per day incrementally. The system processes three times as many documents per day as a batch-based approach, with one percent of the computing resources."
+    },
+    {
+      "id": "millwheel-2013",
+      "title": "MillWheel: Fault-Tolerant Stream Processing at Internet Scale",
+      "authors": ["Akidau, T.", "Balikov, A.", "Bekiroğlu, K.", "Chernyak, S.", "Haberman, J.", "Lax, R.", "McVeety, S.", "Mills, D.", "Perry, N.", "Whittle, S."],
+      "year": 2013,
+      "source": "VLDB 2013",
+      "abstract": "MillWheel is a framework for building low-latency data processing applications. The system was designed to be widely used at Google and is built to accommodate arbitrary user-defined functions while guaranteeing fault-tolerant data processing. MillWheel achieves fault tolerance through persistent state stored in Bigtable and exact-once semantics for record delivery using unique record keys and idempotent processing. The system provides exactly-once processing semantics by de-duplicating records based on user-specified keys. MillWheel forms the backend for real-time analyses at Google."
+    },
+    {
+      "id": "flumejava-2010",
+      "title": "FlumeJava: Easy, Efficient Data-Parallel Pipelines",
+      "authors": ["Chambers, C.", "Raniwala, A.", "Perry, F.", "Adams, S.", "Henry, R.", "Bradshaw, R.", "Weizenbaum, N."],
+      "year": 2010,
+      "source": "ACM PLDI 2010",
+      "abstract": "FlumeJava is a Java library for developing and running data-parallel pipelines. Pipelines are built from parallel collections (PCollections) and their transformations (PTransforms). Rather than executing operations eagerly, FlumeJava defers execution, building up a dataflow execution plan. This plan is optimized using a set of rewrite rules including fusion, which combines many small operations into fewer larger ones to reduce scheduling overhead and improve performance. Fused operations are then executed as MapReduce jobs. FlumeJava supports various backends including MapReduce, in-memory sequential execution for testing, and parallel execution on a local machine."
+    },
+    {
+      "id": "dryad-2007",
+      "title": "Dryad: Distributed Data-Parallel Programs from Sequential Building Blocks",
+      "authors": ["Isard, M.", "Budiu, M.", "Yu, Y.", "Birrell, A.", "Fetterly, D."],
+      "year": 2007,
+      "source": "EuroSys 2007",
+      "abstract": "Dryad is a general-purpose distributed execution engine for coarse-grain data-parallel applications. A Dryad application combines several sequential programs using a data-flow graph. Dryad takes care of all the details of how to efficiently distribute the computation across a cluster of computers with potentially thousands of processors. Dryad is designed for batch computations that are tolerant to re-execution of parts of the job for fault recovery. The programmer specifies the job as a DAG of vertices communicating through channels (pipes, disk files, or shared memory). Dryad's runtime handles scheduling, fault tolerance, and monitoring."
+    },
+    {
+      "id": "haystack-2010",
+      "title": "Finding a Needle in Haystack: Facebook's Photo Storage",
+      "authors": ["Beaver, D.", "Kumar, S.", "Li, H.", "Sobel, J.", "Vajgel, P."],
+      "year": 2010,
+      "source": "USENIX OSDI 2010",
+      "abstract": "This paper describes Haystack, an object storage system optimized for Facebook's Photos application. Facebook currently stores over 260 billion images representing over 20 petabytes of data. Haystack aims to serve the long-tail of requests efficiently by designing a system around a key observation: traditional NAS solutions incur too many disk operations per photo because of metadata overhead. Haystack stores multiple photos in a single file and uses an in-memory index to eliminate unnecessary disk seeks. Photos are appended to logical volumes and never deleted (only marked as deleted). The result is a system that processes 4× more reads per second with a 50% cost reduction compared to a NAS-based approach."
+    },
+    {
+      "id": "farsite-2002",
+      "title": "FARSITE: Federated, Available, and Reliable Storage for an Incompletely Trusted Environment",
+      "authors": ["Adya, A.", "Bolosky, W.", "Castro, M.", "Cermak, G.", "Chaiken, R.", "Douceur, J.", "Howell, J.", "Lorch, J.", "Theimer, M.", "Wattenhofer, R."],
+      "year": 2002,
+      "source": "USENIX OSDI 2002",
+      "abstract": "FARSITE is a logically centralized, physically distributed file system that achieves availability and reliability without trusting individual machines. FARSITE replicates data and metadata across many untrusted machines using Byzantine-fault-tolerant replication protocols. It uses erasure coding to reduce storage overhead while maintaining high availability. FARSITE employs a directory-based cache coherence protocol adapted for a wide-area network. The system provides strong security guarantees using encryption and digital signatures. FARSITE demonstrates that it is possible to build a reliable, secure file system on top of untrusted commodity machines."
+    },
+    {
+      "id": "tapestry-2004",
+      "title": "Tapestry: A Resilient Global-Scale Overlay for Service Deployment",
+      "authors": ["Zhao, B.", "Huang, L.", "Stribling, J.", "Rhea, S.", "Joseph, A.", "Kubiatowicz, J."],
+      "year": 2004,
+      "source": "IEEE Journal on Selected Areas in Communications 22(1)",
+      "abstract": "Tapestry is a peer-to-peer distributed infrastructure that provides a scalable, fault-tolerant, self-organizing location and routing infrastructure for distributed applications. Tapestry implements a distributed hash table (DHT) using a mesh-based overlay routing algorithm based on Plaxton's routing algorithm. Each node maintains O(log N) neighbors and can route messages to any destination in O(log N) hops. Tapestry handles node failures and joins gracefully through a fault-tolerant routing and node management layer. It has been used as the substrate for OceanStore, a global persistent data store, and for multicast and event notification overlays."
+    },
+    {
+      "id": "pastry-2001",
+      "title": "Pastry: Scalable, Distributed Object Location and Routing for Large-scale Peer-to-peer Systems",
+      "authors": ["Rowstron, A.", "Druschel, P."],
+      "year": 2001,
+      "source": "IFIP/ACM Middleware 2001",
+      "abstract": "Pastry is a scalable, distributed object location and routing substrate for peer-to-peer applications. Each Pastry node has a globally unique 128-bit node identifier. When presented with a message and key, Pastry routes the message to the live node whose node identifier is numerically closest to the key. Each Pastry node maintains a routing table with O(log N) entries, a neighborhood set, and a leaf set. Routing converges in O(log N) steps. Pastry handles node failures by using the leaf set to repair the routing state. Pastry can be used to implement distributed file systems, distributed name services, and application-level multicast."
+    },
+    {
+      "id": "can-2001",
+      "title": "A Scalable Content-Addressable Network",
+      "authors": ["Ratnasamy, S.", "Francis, P.", "Handley, M.", "Karp, R.", "Shenker, S."],
+      "year": 2001,
+      "source": "ACM SIGCOMM 2001",
+      "abstract": "We present a distributed infrastructure called a Content-Addressable Network (CAN) as a basis for large-scale Internet services. A CAN is a distributed, decentralized P2P infrastructure that provides hash table functionality on a very large scale. CAN maps keys onto a Cartesian coordinate space of d dimensions, divided among N nodes into zones. Each node owns a zone and maintains routing information for adjacent zones. Messages are routed in O(d×N^(1/d)) hops. CAN supports node failures and network partitions through zone takeover. The system is fully distributed with no central authority and scales to millions of nodes."
+    },
+    {
+      "id": "kelips-2003",
+      "title": "Kelips: Building an Efficient and Stable P2P DHT Through Increased Memory and Background Bandwidth",
+      "authors": ["Gupta, I.", "Birman, K.", "Linga, P.", "Demers, A.", "van Renesse, R."],
+      "year": 2003,
+      "source": "IPTPS 2003",
+      "abstract": "Kelips is a novel peer-to-peer lookup system designed for very low lookup latency at the cost of increased memory usage. Kelips organizes nodes into sqrt(N) flat affinity groups. Each node maintains complete membership of its affinity group and O(sqrt(N)) contacts in other groups. Lookups require at most two hops in expectation. Membership is maintained using a gossip protocol that provides eventual consistency. By trading higher memory use for lookup speed, Kelips achieves one-hop lookups in the common case while remaining resilient to failures. The design is particularly suitable for high-bandwidth environments where memory is not a constraint."
+    },
+    {
+      "id": "isolation-levels-1995",
+      "title": "A Critique of ANSI SQL Isolation Levels",
+      "authors": ["Berenson, H.", "Bernstein, P.", "Gray, J.", "Melton, J.", "O'Neil, E.", "O'Neil, P."],
+      "year": 1995,
+      "source": "ACM SIGMOD 1995",
+      "abstract": "ANSI SQL defines four levels of isolation for database transactions: Read Uncommitted, Read Committed, Repeatable Read, and Serializable. This paper shows that these definitions are ambiguous, and that SQL's phenomenon-based definitions allow behaviors that many users would not expect. We clarify the definitions using a history-based approach, define new phenomena (Dirty Read, Fuzzy Read, Phantom, Lost Update, Read Skew, Write Skew), and show which are prevented by each isolation level. We introduce Snapshot Isolation, a multiversion isolation level implemented by some commercial databases including Oracle. Snapshot Isolation is stronger than Repeatable Read but not equivalent to Serializable, as Write Skew anomalies can still occur."
+    },
+    {
+      "id": "calvin-2012",
+      "title": "Calvin: Fast Distributed Transactions for Partitioned Database Systems",
+      "authors": ["Thomson, A.", "Diamond, T.", "Weng, S.", "Ren, K.", "Shao, P.", "Abadi, D."],
+      "year": 2012,
+      "source": "ACM SIGMOD 2012",
+      "abstract": "Calvin is a practical transaction scheduling and data replication layer that uses a deterministic ordering guarantee to significantly reduce the cost of distributed transactions. Calvin relies on a pre-agreed-upon deterministic transaction ordering, propagated through a replication protocol. This eliminates the need for distributed commit protocols like two-phase commit during normal operation. All replicas process transactions in the same order and arrive at the same state. Calvin supports ACID transactions across geographically distributed replicas with high throughput. It decouples the sequencing layer (ordering and replication) from the scheduling layer (concurrency control), achieving scalability while maintaining full ACID guarantees."
+    },
+    {
+      "id": "megastore-2011",
+      "title": "Megastore: Providing Scalable, Highly Available Storage for Interactive Services",
+      "authors": ["Baker, J.", "Bond, C.", "Corbett, J.", "Furman, J.", "Khorlin, A.", "Larson, J.", "Leon, J.", "Li, Y.", "Lloyd, A.", "Yushprakh, V."],
+      "year": 2011,
+      "source": "CIDR 2011",
+      "abstract": "Megastore is a storage system developed to meet the requirements of today's interactive online services. Megastore blends the scalability of a NoSQL datastore with the convenience of a traditional RDBMS. It provides ACID semantics within fine-grained partitions of data called Entity Groups. It synchronously replicates data across multiple datacenters using Paxos, providing low-latency reads from a local replica while ensuring consistency. Megastore supports a rich data model with schemas, secondary indexes, and a full-featured SQL-like query language. It is deployed as the storage backend for many Google services including Gmail, Google Calendar, and Android Market."
+    },
+    {
+      "id": "tao-2013",
+      "title": "TAO: Facebook's Distributed Data Store for the Social Graph",
+      "authors": ["Bronson, N.", "Amsden, Z.", "Cabrera, G.", "Chakka, P.", "Dimov, P.", "Ding, H.", "Ferris, J.", "Giardullo, A.", "Kulkarni, S.", "Li, H."],
+      "year": 2013,
+      "source": "USENIX ATC 2013",
+      "abstract": "TAO is a geographically distributed data store that provides efficient and timely access to the social graph for Facebook's workload. TAO implements a graph data model consisting of objects (typed nodes) and associations (typed directed edges). The system scales to billions of reads and millions of writes per second. TAO uses a write-through cache with MySQL as the backing store, organized in a two-level hierarchy of master and follower regions. TAO provides read-your-writes consistency within a region through careful cache invalidation. Follower regions may serve slightly stale data for non-critical reads but stay within bounded staleness."
+    },
+    {
+      "id": "cockroachdb-2020",
+      "title": "CockroachDB: The Resilient Geo-Distributed SQL Database",
+      "authors": ["Taft, R.", "Sharif, I.", "Matei, A.", "VanBenschoten, N.", "Lewis, J.", "Grieger, T.", "Niemi, K.", "Woods, A.", "Birzin, A.", "Poss, R."],
+      "year": 2020,
+      "source": "ACM SIGMOD 2020",
+      "abstract": "CockroachDB is a scalable SQL database built on a transactional and strongly consistent key-value store. It scales horizontally, survives disk, machine, rack, and even datacenter failures with minimal latency disruption and no manual intervention. CockroachDB implements serializable multi-version concurrency control using a hybrid logical clock. It uses the Raft consensus algorithm for replication within each range. Distributed transactions are executed using a parallel commit protocol that reduces latency compared to two-phase commit. CockroachDB exposes a PostgreSQL-compatible SQL interface and supports geo-partitioning to place data close to users while maintaining global ACID transactions."
+    },
+    {
+      "id": "aws-aurora-2017",
+      "title": "Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases",
+      "authors": ["Verbitski, A.", "Gupta, A.", "Saha, D.", "Brahmadesam, M.", "Gupta, K.", "Mittal, R.", "Krishnamurthy, S.", "Maurice, S.", "Kharatishvili, T.", "Bao, X."],
+      "year": 2017,
+      "source": "ACM SIGMOD 2017",
+      "abstract": "Amazon Aurora is a relational database service for OLTP workloads offered as part of Amazon Web Services. In our approach, we move away from the monolithic architecture of traditional databases and decouple storage from compute. We achieve this by pushing redo processing to a multi-tenant scale-out storage service, purpose-built for Aurora. Doing so reduces network IOs, avoids checkpoints and crash recovery, enables failover to replicas without loss of data, and enables fault-tolerant storage that heals without database involvement. Aurora provides MySQL compatibility with five nines availability. The storage service replicates data across six nodes in three availability zones using a quorum-based protocol that tolerates two failures."
+    },
+    {
+      "id": "spanner-truetime-2013",
+      "title": "Spanner, TrueTime, and the CAP Theorem",
+      "authors": ["Brewer, E."],
+      "year": 2017,
+      "source": "Technical Report, Google",
+      "abstract": "This paper discusses how Google's Spanner fits within the framework of the CAP theorem. Spanner is an externally consistent distributed database that provides serializable transactions across globally distributed data. It uses TrueTime, a globally synchronized clock with bounded uncertainty, to assign commit timestamps to transactions. TrueTime exposes clock uncertainty as a time interval [earliest, latest]. Spanner waits out the uncertainty interval before committing, ensuring that no two transactions receive the same timestamp and that external consistency is guaranteed. This means Spanner effectively chooses consistency and partition tolerance, but achieves high availability in practice through careful engineering and the reliability of Google's global network infrastructure."
+    },
+    {
+      "id": "linearizability-1990",
+      "title": "Linearizability: A Correctness Condition for Concurrent Objects",
+      "authors": ["Herlihy, M.", "Wing, J."],
+      "year": 1990,
+      "source": "ACM Transactions on Programming Languages and Systems 12(3)",
+      "abstract": "A concurrent system consists of a collection of sequential processes that communicate through shared typed objects. A correctness condition for concurrent objects called linearizability is proposed. Informally, linearizability provides the illusion that each operation applied by concurrent processes takes effect instantaneously at some point between its invocation and its response. Linearizability is a local property: a system is linearizable if and only if each object is linearizable. It is also a nonblocking property: processes invoking total operations are never forced to wait. Linearizability is stronger than sequential consistency but weaker than strict consistency. It is the standard correctness condition used in distributed systems and concurrent programming."
+    },
+    {
+      "id": "eventual-consistency-2009",
+      "title": "Eventually Consistent",
+      "authors": ["Vogels, W."],
+      "year": 2009,
+      "source": "ACM Queue 6(6) / Communications of the ACM 52(1)",
+      "abstract": "Eventually consistent services are often classified as providing weak or best-effort consistency, which can be thought of as the consistency guarantee that all updates will propagate to all nodes eventually, but with no timing guarantee. Data stores that opt for higher availability over strong consistency must deal with the consequences. The key is that when a data store is eventually consistent, it provides BASE (Basically Available, Soft state, Eventually consistent) guarantees. Eventually consistent systems require careful thought about how to handle conflicting updates. Techniques include last-writer-wins, vector clocks with application-level conflict resolution, and CRDTs. This paper discusses the tradeoffs, client-centric and server-centric consistency models, and practical considerations for building eventually consistent systems."
+    },
+    {
+      "id": "fbmessenger-2020",
+      "title": "Efficient Large Scale Distributed Training of Deep Learning Models",
+      "authors": ["Narayanan, D.", "Shoeybi, M.", "Casper, J.", "LeGresley, P.", "Patwary, M.", "Korthikanti, V.", "Vainbrand, D.", "Kashinkunti, P.", "Bernauer, J.", "Catanzaro, B."],
+      "year": 2021,
+      "source": "NeurIPS 2021 / arXiv:2104.04473",
+      "abstract": "We present an efficient, scalable approach for training large transformer models. We propose an interleaved schedule for pipeline parallelism with 1F1B (one forward pass followed by one backward pass) scheduling that reduces pipeline bubble size. We combine tensor, pipeline, and data parallelism in a unified framework. Our approach enables training models with over a trillion parameters on thousands of GPUs. We demonstrate strong scaling efficiency and show that our techniques reduce pipeline bubble fraction from 1/m (where m is the number of pipeline stages) to 1/vm where v is the number of interleaved stages per pipeline stage."
+    },
+    {
+      "id": "hotos-dist-2021",
+      "title": "Understanding and Detecting Software Upgrade Failures in Distributed Systems",
+      "authors": ["Zhang, Y.", "Yang, J.", "Jin, L.", "Hassan, U.", "Engler, D.", "Gu, R.", "Xu, T."],
+      "year": 2021,
+      "source": "ACM SOSP 2021",
+      "abstract": "Software upgrades are a critical operational task in running distributed systems. Despite advances in deployment practices and testing, upgrade-induced failures still frequently occur in production and often lead to severe outages. This paper presents a comprehensive study of 123 upgrade failures in 8 widely-used distributed systems including Hadoop, HBase, and ZooKeeper. We find that most upgrade failures are caused by incompatible changes across distributed components during a rolling upgrade, where different versions coexist. We also find that most upgrade failures can be detected by checking assertions on the cross-version interactions. Based on our findings, we built DUET, a testing tool that automatically detects upgrade failures."
+    },
+    {
+      "id": "microservices-2018",
+      "title": "An Analysis of Performance Evolution of Linux's Core Operations",
+      "authors": ["Ren, X.", "Rodrigues, K.", "Chen, L.", "Xu, T.", "Stumm, M.", "Yuan, D."],
+      "year": 2019,
+      "source": "ACM SOSP 2019",
+      "abstract": "Performance bugs are pervasive in complex, long-lived software systems. We study how Linux kernel performance evolves over 15 years. We find that 40% of performance regressions involve core operations performed millions of times per second. We identify three key patterns: regressions caused by new features adding overhead to hot paths, regressions caused by correctness fixes imposing additional checks, and regressions caused by security patches adding validation. We propose a tool called PANDA that automatically detects performance regressions by comparing execution profiles across kernel versions. PANDA successfully identifies 27 previously unknown performance regressions in the Linux kernel."
+    },
+    {
+      "id": "dist-tracing-2010",
+      "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+      "authors": ["Sigelman, B.", "Barroso, L.", "Burrows, M.", "Stephenson, P.", "Plakal, M.", "Beaver, D.", "Jaspan, S.", "Shanbhag, C."],
+      "year": 2010,
+      "source": "Google Technical Report",
+      "abstract": "Modern Internet services are often implemented as complex, large-scale distributed systems. These applications are constructed from collections of software modules that may be developed by different teams, perhaps in different programming languages, and could span many thousands of machines across multiple physical facilities. Tools that help understand system behavior and reason about performance issues are invaluable in such an environment. Dapper is Google's production distributed systems tracing infrastructure. Dapper traces are annotated with application-specific information and linked across process boundaries using trace context propagation. The system samples a small fraction of all requests and stores traces in a distributed repository for later analysis."
+    },
+    {
+      "id": "shard-manager-2020",
+      "title": "Shard Manager: A Generic Shard Management Framework for Geo-distributed Applications",
+      "authors": ["Veeraraghavan, K.", "Meza, J.", "Chou, D.", "Tran, W.", "Tyulenev, S.", "Huang, X.", "Jasmin, A.", "Sankar, S.", "Spiers, O.", "Zhang, P."],
+      "year": 2020,
+      "source": "ACM SOSP 2021",
+      "abstract": "Shard Manager is Facebook's generic sharding framework that manages the assignment of shards (units of application data or work) to servers across a geo-distributed deployment. Shard Manager decouples application sharding logic from the shard placement and lifecycle management concerns. It provides APIs for defining shard types, specifying constraints, and handling shard transitions. The framework ensures that shards are reliably placed, migrated during failures or planned maintenance, and rebalanced for load distribution. Shard Manager uses a constraint satisfaction solver to compute placements that respect resource limits, fault domains, and application-defined colocation rules. It manages billions of shards across thousands of services at Facebook."
+    },
+    {
+      "id": "foundationdb-2021",
+      "title": "FoundationDB: A Distributed Unbundled Transactional Key Value Store",
+      "authors": ["Zhou, J.", "Sheng, M.", "Wang, F.", "Anderson, J.", "Kavalur, R.", "Lawson, D.", "Dong, Z.", "Shi, J.", "Ye, F."],
+      "year": 2021,
+      "source": "ACM SIGMOD 2021",
+      "abstract": "FoundationDB is a distributed key-value store with ACID transactions designed for large-scale, mission-critical applications. FoundationDB achieves strong consistency and fault tolerance through a shared-nothing architecture, full ACID transactions using optimistic concurrency control, and a novel simulation-based testing approach that has found thousands of bugs. The system unbundles the database into separate components: a distributed log system, a storage engine, and a transaction system. FoundationDB supports multiple data models through layers built on top of its ordered key-value interface. It is used in production at Apple, Snowflake, and other companies to store petabytes of critical data."
+    },
+    {
+      "id": "atlas-dist-2020",
+      "title": "ATLAS: A Distributed Key-Value Store with Multi-Versioned Read-Write Transactions",
+      "authors": ["Enes, V.", "Baquero, C.", "Gotsman, A.", "Sutra, P."],
+      "year": 2021,
+      "source": "EuroSys 2021",
+      "abstract": "ATLAS is a distributed transactional key-value store that provides strict serializability with high performance in geo-distributed settings. ATLAS uses a generalization of the EPaxos protocol to achieve leaderless replication, allowing any replica to directly commit non-conflicting transactions without coordination with other replicas. ATLAS exploits commutativity: transactions that access disjoint key sets can be committed in parallel without ordering constraints. For conflicting transactions, ATLAS uses a fallback protocol based on a fast quorum of replicas. ATLAS achieves near-optimal latency for non-conflicting transactions (one round trip) while handling conflicts correctly through its consensus-based fallback."
+    },
+    {
+      "id": "epaxos-2013",
+      "title": "There Is More Consensus in Egalitarian Parliaments",
+      "authors": ["Moraru, I.", "Andersen, D.", "Kaminsky, M."],
+      "year": 2013,
+      "source": "ACM SOSP 2013",
+      "abstract": "This paper describes the design and implementation of Egalitarian Paxos (EPaxos), a new distributed commit protocol based on Paxos. EPaxos achieves the following goals: (1) optimal commit latency in the wide-area, (2) uniform load distribution across all replicas (unlike Paxos, which has a designated leader bottleneck), (3) graceful performance degradation when replicas are slow or crash. EPaxos allows any replica to commit a command in one round trip to any quorum, as long as the command does not conflict with concurrent commands proposed by other replicas. When conflicts occur, EPaxos uses an additional round to resolve them. EPaxos achieves 40% better latency than Multi-Paxos in geo-distributed deployments."
+    },
+    {
+      "id": "mencius-2008",
+      "title": "Mencius: Building Efficient Replicated State Machines for WANs",
+      "authors": ["Mao, Y.", "Junqueira, F.", "Marzullo, K."],
+      "year": 2008,
+      "source": "USENIX OSDI 2008",
+      "abstract": "Mencius is a consensus protocol for building replicated state machines that is specifically designed for wide-area networks with high latency. Unlike Multi-Paxos which uses a single designated leader to order all commands, Mencius distributes the leadership among all replicas in a round-robin fashion. Each replica is pre-assigned a subset of log slots and can commit commands to those slots without contacting a leader, reducing latency for non-conflicting commands. For periods when a replica has no commands to propose, it must explicitly skip its slots using a SKIP message coordinated with other replicas. Mencius achieves balanced load distribution and lower average latency in geo-distributed deployments compared to Multi-Paxos."
+    },
+    {
+      "id": "zab-2011",
+      "title": "Zab: High-Performance Broadcast for Primary-Backup Systems",
+      "authors": ["Junqueira, F.", "Reed, B.", "Serafini, M."],
+      "year": 2011,
+      "source": "IEEE/IFIP DSN 2011",
+      "abstract": "ZooKeeper Atomic Broadcast (Zab) is the consensus protocol underlying ZooKeeper. Zab is designed for primary-backup systems where a single primary processes client requests and broadcasts state changes to backup replicas. Unlike Paxos, which is designed for state machine replication, Zab is optimized for primary-backup replication and preserves the causal order of state changes. Zab operates in two phases: leader election (recovery phase) and active messaging (broadcast phase). During broadcast, the primary proposes transactions and backups acknowledge them. A transaction is committed when a quorum of backups have acknowledged it. Zab guarantees that all committed transactions from a previous leader are delivered before new transactions."
+    },
+    {
+      "id": "viewstamped-replication-2012",
+      "title": "Viewstamped Replication Revisited",
+      "authors": ["Liskov, B.", "Cowling, J."],
+      "year": 2012,
+      "source": "MIT CSAIL Technical Report",
+      "abstract": "Viewstamped Replication (VR) is a replication protocol that handles crash failures. It was one of the first protocols for state machine replication and was developed concurrently with Paxos. VR uses views, each with a designated primary replica. Replicas use a three-phase commit protocol within a view. When the primary fails, replicas hold a view change to elect a new primary. This paper revises and clarifies the original VR description. We present the core VR protocol, recovery after crash, reconfiguration (adding and removing replicas), and optimizations including read optimization and batching. VR and Paxos solve the same problem and have equivalent expressive power; the key differences are in presentation and focus."
+    }
+  ]
+}

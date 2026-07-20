@@ -1,0 +1,15 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+cache/
+.env
+data/uploads/
+data/user_papers.json
+documents/*.pdf
+documents/*.txt
+documents/*.md
+!documents/README.md

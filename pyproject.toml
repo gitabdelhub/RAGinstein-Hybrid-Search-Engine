@@ -1,0 +1,29 @@
+[project]
+name = "raginstein"
+version = "0.3.0"
+description = "Hybrid RAG search engine combining BM25/TF-IDF with ChromaDB vector search for scientific papers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "nltk==3.9.1",
+    "numpy>=1.26.0",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "pypdf>=4.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
