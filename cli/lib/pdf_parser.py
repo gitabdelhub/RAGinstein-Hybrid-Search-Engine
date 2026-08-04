@@ -9,6 +9,9 @@ import re
 import uuid
 from pathlib import Path
 
+MAX_TEXT_CHARS = 2_000_000  # safety cap — no realistic document exceeds this
+MAX_TITLE_CHARS = 120
+
 
 def _slugify(text: str) -> str:
     """Create a short, filesystem-safe ID from a title."""
@@ -16,8 +19,37 @@ def _slugify(text: str) -> str:
     return re.sub(r"\s+", "_", text)[:40]
 
 
+def _guess_title(lines: list[str], fallback: str) -> str:
+    """Pick a readable title for a document.
+
+    Priority: a readable cleaned file name (users usually name files after
+    the real title), then the first plausible line from the text. Cover
+    noise (author names, all-caps subtitles, publisher data) is skipped.
+    """
+    stem = re.sub(r"\s*@\w+\s*$", "", fallback).strip()
+    if (3 <= len(stem.split()) <= 10
+            and stem[0].isupper() and not stem.isupper()):
+        return stem[:MAX_TITLE_CHARS]
+
+    for line in lines:
+        line = line.strip()
+        words = line.split()
+        if not 3 <= len(words) <= 10:
+            continue
+        if len(line) > MAX_TITLE_CHARS:
+            continue
+        if not line[0].isupper():
+            continue
+        if line.isupper():
+            continue
+        if any(ch in line for ch in ",;()"):
+            continue
+        return line
+    return stem[:MAX_TITLE_CHARS] or "Untitled"
+
+
 def parse_pdf(file_path: str | Path) -> dict:
-    """Parse a PDF file and return a paper dict."""
+    """Parse a PDF file and return a paper dict with its full text."""
     try:
         from pypdf import PdfReader
     except ImportError:
@@ -32,13 +64,10 @@ def parse_pdf(file_path: str | Path) -> dict:
         if text:
             pages.append(text.strip())
 
-    full_text = "\n".join(pages)
+    full_text = "\n\n".join(pages)[:MAX_TEXT_CHARS]
 
-    # Attempt to extract a title from the first non-empty lines
-    lines      = [l.strip() for l in full_text.splitlines() if l.strip()]
-    title      = lines[0] if lines else path.stem
-    abstract   = " ".join(lines[1:60])  # first ~60 lines as abstract proxy
-
+    lines   = [l.strip() for l in full_text.splitlines() if l.strip()]
+    title   = _guess_title(lines, path.stem)
     paper_id = f"user_{_slugify(title)}_{uuid.uuid4().hex[:6]}"
 
     return {
@@ -47,19 +76,17 @@ def parse_pdf(file_path: str | Path) -> dict:
         "authors":  [],
         "year":     "",
         "source":   path.name,
-        "abstract": abstract,
+        "abstract": full_text,
     }
 
 
 def parse_txt(file_path: str | Path) -> dict:
-    """Parse a plain-text file and return a paper dict."""
+    """Parse a plain-text file and return a paper dict with its full text."""
     path = Path(file_path)
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_text(encoding="utf-8", errors="replace")[:MAX_TEXT_CHARS]
 
     lines    = [l.strip() for l in text.splitlines() if l.strip()]
-    title    = lines[0] if lines else path.stem
-    abstract = " ".join(lines[1:80])
-
+    title    = _guess_title(lines, path.stem)
     paper_id = f"user_{_slugify(title)}_{uuid.uuid4().hex[:6]}"
 
     return {
@@ -68,7 +95,7 @@ def parse_txt(file_path: str | Path) -> dict:
         "authors":  [],
         "year":     "",
         "source":   path.name,
-        "abstract": abstract,
+        "abstract": text,
     }
 
 

@@ -38,9 +38,11 @@ def save_user_papers(new_papers: list[dict]) -> None:
         with open(USER_PAPERS_PATH, "r", encoding="utf-8") as f:
             existing = json.load(f)["papers"]
 
-    # Deduplicate by id
-    existing_ids = {p["id"] for p in existing}
-    to_add = [p for p in new_papers if p["id"] not in existing_ids]
+    # Deduplicate by id and by source file name
+    existing_ids  = {p["id"] for p in existing}
+    existing_srcs = {p.get("source") for p in existing}
+    to_add = [p for p in new_papers
+              if p["id"] not in existing_ids and p.get("source") not in existing_srcs]
     all_papers = existing + to_add
 
     os.makedirs(DATA_PATH, exist_ok=True)
@@ -48,8 +50,8 @@ def save_user_papers(new_papers: list[dict]) -> None:
         json.dump({"papers": all_papers}, f, ensure_ascii=False, indent=2)
 
 
-def load_stopwords() -> list[str]:
+def load_stopwords() -> set[str]:
     if not STOPWORDS_PATH.exists():
-        return []
+        return set()
     with open(STOPWORDS_PATH, "r", encoding="utf-8") as f:
-        return f.read().splitlines()
+        return set(f.read().splitlines())
