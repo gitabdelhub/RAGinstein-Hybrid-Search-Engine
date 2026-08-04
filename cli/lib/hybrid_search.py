@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 
-from lib.keyword_search import InvertedIndex, tokenize_text, bm25_score, _paper_to_text
+from lib.keyword_search import InvertedIndex, tokenize_text, bm25_score, _paper_to_text, _token_counts
 from lib.semantic_search import SemanticSearch
 from lib.search_utils import load_papers, save_user_papers, UPLOADS_PATH, CACHE_PATH
 
@@ -41,9 +41,7 @@ def hybrid_search(query: str, n_results: int = 5) -> tuple[list[dict], str | Non
             continue
         df = len(idx.index[token])
         for doc_id in idx.index[token]:
-            paper  = idx.docmap[doc_id]
-            tokens = tokenize_text(_paper_to_text(paper))
-            tf     = sum(1 for t in tokens if t == token)
+            tf     = _token_counts(idx, doc_id).get(token, 0)
             keyword_scores[doc_id] = keyword_scores.get(doc_id, 0.0) + \
                 bm25_score(tf, idx.doc_lengths.get(doc_id, 1), idx.avgdl, df, N)
 

@@ -111,7 +111,7 @@ def _rrf(ranked_lists: list[list], k: int = 60) -> list[tuple]:
 
 
 def _do_hybrid_search(query: str, n_results: int = 5) -> tuple[list[dict], str | None]:
-    from lib.keyword_search import tokenize_text, bm25_score, _paper_to_text
+    from lib.keyword_search import tokenize_text, bm25_score, _token_counts
 
     idx = _ensure_bm25_index()
     sem = _ensure_semantic()
@@ -132,9 +132,7 @@ def _do_hybrid_search(query: str, n_results: int = 5) -> tuple[list[dict], str |
                 continue
             df = len(idx.index[token])
             for doc_id in idx.index[token]:
-                paper  = idx.docmap[doc_id]
-                tokens = tokenize_text(_paper_to_text(paper))
-                tf     = sum(1 for t in tokens if t == token)
+                tf = _token_counts(idx, doc_id).get(token, 0)
                 keyword_scores[doc_id] = keyword_scores.get(doc_id, 0.0) + \
                     bm25_score(tf, idx.doc_lengths.get(doc_id, 1),
                                idx.avgdl, df, N)
@@ -311,7 +309,7 @@ def search_endpoint(req: SearchRequest):
             results = [_format_paper(r, r.get("score", 1.0), r.get("id")) for r in raw]
 
         elif method == "tfidf":
-            from lib.keyword_search import tokenize_text, tfidf_score, _paper_to_text
+            from lib.keyword_search import tokenize_text, tfidf_score, _token_counts
             from collections import defaultdict
             idx = _ensure_bm25_index()
             query_tokens = tokenize_text(query)
@@ -322,9 +320,7 @@ def search_endpoint(req: SearchRequest):
                     continue
                 df = len(idx.index[token])
                 for doc_id in idx.index[token]:
-                    paper  = idx.docmap[doc_id]
-                    tokens = tokenize_text(_paper_to_text(paper))
-                    tf     = sum(1 for t in tokens if t == token)
+                    tf     = _token_counts(idx, doc_id).get(token, 0)
                     scores[doc_id] += tfidf_score(tf, df, N)
             top = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:req.limit]
             results = [_format_paper(idx.docmap[d], s, d) for d, s in top]

@@ -31,6 +31,7 @@ def test_hybrid_search_success(mock_semantic_class, mock_index_class):
         "doc2": {"title": "Paper 2", "authors": ["B"], "year": 2021, "source": "", "abstract": "Test"}
     }
     mock_idx.doc_lengths = {"doc1": 50, "doc2": 60}
+    mock_idx.token_counts = {"doc1": {"test": 1}, "doc2": {"test": 1}}
     mock_idx.index = {"test": {"doc1", "doc2"}}
     mock_idx.avgdl = 55
     mock_index_class.return_value = mock_idx

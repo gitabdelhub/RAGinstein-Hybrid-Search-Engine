@@ -2,6 +2,7 @@ import pytest
 import os
 import sys
 from pathlib import Path
+from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "cli"))
 
@@ -39,6 +40,7 @@ def temp_index(tmp_path, sample_papers):
         tokens = tokenize_text(text)
         
         index.doc_lengths[doc_id] = len(tokens)
+        index.token_counts[doc_id] = Counter(tokens)
         index.docmap[doc_id] = paper
         
         for token in set(tokens):

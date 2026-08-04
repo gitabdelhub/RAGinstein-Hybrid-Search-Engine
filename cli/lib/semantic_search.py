@@ -47,7 +47,10 @@ class SemanticSearch:
     def load_model(self) -> None:
         self.check_available()
         if self.model is None:
-            self.model = SentenceTransformer(EMBEDDING_MODEL)
+            try:
+                self.model = SentenceTransformer(EMBEDDING_MODEL, local_files_only=True)
+            except Exception:
+                self.model = SentenceTransformer(EMBEDDING_MODEL)
 
     def get_embedding(self, texts: list[str]) -> list[list[float]]:
         self.load_model()

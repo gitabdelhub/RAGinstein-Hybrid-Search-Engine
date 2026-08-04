@@ -2,7 +2,7 @@ import os
 import math
 import string
 import pickle
-from collections import defaultdict
+from collections import defaultdict, Counter
 
 from nltk.stem import PorterStemmer
 
@@ -34,6 +34,7 @@ class InvertedIndex:
         self.index: defaultdict[str, set] = defaultdict(set)
         self.docmap: dict = {}
         self.doc_lengths: dict = {}
+        self.token_counts: dict = {}
         self.avgdl: float = 0.0
         self._index_path = CACHE_PATH / self.INDEX_FILE
 
@@ -47,6 +48,7 @@ class InvertedIndex:
             tokens = tokenize_text(text)
 
             self.doc_lengths[doc_id] = len(tokens)
+            self.token_counts[doc_id] = Counter(tokens)
             total_terms += len(tokens)
             self.docmap[doc_id] = paper
 
@@ -59,10 +61,11 @@ class InvertedIndex:
         os.makedirs(CACHE_PATH, exist_ok=True)
         with open(self._index_path, "wb") as f:
             pickle.dump({
-                "index":       dict(self.index),
-                "docmap":      self.docmap,
-                "doc_lengths": self.doc_lengths,
-                "avgdl":       self.avgdl,
+                "index":        dict(self.index),
+                "docmap":       self.docmap,
+                "doc_lengths":  self.doc_lengths,
+                "token_counts": self.token_counts,
+                "avgdl":        self.avgdl,
             }, f)
 
     def load(self) -> None:
@@ -73,6 +76,7 @@ class InvertedIndex:
         self.index       = defaultdict(set, data["index"])
         self.docmap      = data["docmap"]
         self.doc_lengths = data["doc_lengths"]
+        self.token_counts = data.get("token_counts", {})
         self.avgdl       = data["avgdl"]
 
 
@@ -122,9 +126,7 @@ def _run_bm25(idx: InvertedIndex, query: str, n_results: int) -> list[dict]:
             continue
         df = len(idx.index[token])
         for doc_id in idx.index[token]:
-            paper  = idx.docmap[doc_id]
-            tokens = tokenize_text(_paper_to_text(paper))
-            tf     = sum(1 for t in tokens if t == token)
+            tf     = _token_counts(idx, doc_id).get(token, 0)
             scores[doc_id] += bm25_score(tf, idx.doc_lengths[doc_id], idx.avgdl, df, N)
 
     return _format_results(idx, scores, n_results, method="bm25")
@@ -150,9 +152,7 @@ class TFIDFSearch:
                 continue
             df = len(self.idx.index[token])
             for doc_id in self.idx.index[token]:
-                paper  = self.idx.docmap[doc_id]
-                tokens = tokenize_text(_paper_to_text(paper))
-                tf     = sum(1 for t in tokens if t == token)
+                tf     = _token_counts(self.idx, doc_id).get(token, 0)
                 scores[doc_id] += tfidf_score(tf, df, N)
 
         return _format_results(self.idx, scores, n_results, method="tfidf")
@@ -161,6 +161,13 @@ class TFIDFSearch:
 def _paper_to_text(paper: dict) -> str:
     authors = ", ".join(paper.get("authors", []))
     return f"{paper.get('title', '')} {authors} {paper.get('abstract', '')}"
+
+
+def _token_counts(idx: InvertedIndex, doc_id: str) -> Counter:
+    counts = idx.token_counts.get(doc_id)
+    if counts is None:
+        counts = Counter(tokenize_text(_paper_to_text(idx.docmap[doc_id])))
+    return counts
 
 
 def _format_results(idx: InvertedIndex, scores: dict,
